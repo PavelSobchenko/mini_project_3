@@ -134,16 +134,6 @@ void sevDigScreenInit(SevDigScreen *s) {
 
     ESP_ERROR_CHECK(esp_timer_create(&timerArgs, &s->timer));
     ESP_ERROR_CHECK(esp_timer_start_periodic(s->timer, TIMER_INTRVAL_US));
-
-    // setDigitPin(s, 0, true);
-    // shiftOut(s, 0x01); // a
-    // shiftOut(s, 0x02); // b
-    // shiftOut(s, 0x04); // c
-    // shiftOut(s, 0x08); // d
-    // shiftOut(s, 0x10); // e
-    // shiftOut(s, 0x20); // f
-    // shiftOut(s, 0x40); // g
-    // shiftOut(s, 0x80); // dp
 }
 
 void sevDigSetDigit(SevDigScreen *s, size_t pos, uint8_t digit) {
