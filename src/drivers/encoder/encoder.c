@@ -3,6 +3,8 @@
 #include "esp_timer.h"
 #include "esp_attr.h"
 
+#include <stdlib.h>
+
 #define ENCODER_PPR 20
 #define ENCODER_CPR 80
 
@@ -92,8 +94,23 @@ void updateEncoder(Encoder *e) {
         e->direction = -1;
     }
 
+    int8_t r = e->count % ENCODER_CPR;
+    if (r < 0) r += ENCODER_CPR;
+    e->position = r / 4;
+
     e->lastCount = e->count;
     e->lastTimeMs = currentTimeMs;
+}
+
+void resetEncoder(Encoder *e) {
+    ESP_ERROR_CHECK(pcnt_unit_clear_count(e->pcntUnit));
+    e->count = 0;
+    e->lastCount = 0;
+    e->position = 0;
+    e->direction = 0;
+    e->rpm = 0;
+    e->revolutions = 0;
+    e->lastTimeMs = esp_timer_get_time() / 1000;
 }
 
 void encoderSetRevolutionCallback(Encoder *e, EncoderRevolutionCb cb, void *ctx) {

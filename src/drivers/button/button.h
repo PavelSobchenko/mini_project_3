@@ -37,4 +37,5 @@ struct Button {
 };
 
 void initButton(Button *b);
+void updateButton(Button *b, uint32_t nowMs);
 ButtonState handleButtonUpdate(Button *b, uint32_t nowMs);
