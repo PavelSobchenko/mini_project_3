@@ -1,0 +1,27 @@
+#pragma once
+// pherephirals pin config
+#define ENCODER_A_PIN 4
+#define ENCODER_B_PIN 5
+#define ENCODER_BUTTON_PIN 6
+
+#define SERVO_PIN 7
+
+#define SCREEN_FIRST_DIGIT_PIN 41
+#define SCREEN_SECOND_DIGIT_PIN 40
+#define SCREEN_THIRD_DIGIT_PIN 39
+#define SCREEN_FOURTH_DIGIT_PIN 38
+#define SCREEN_CLICK_PIN 1
+#define SCREEN_LATCH_PIN 2
+#define SCREEN_DATA_PIN 42
+
+#define BUZZ_PIN 15
+
+
+// app
+#define MAX_TRIES_COUNT 3
+#define PASSWORD_LENGTH 4
+#define OPEN_ANGLE 90
+#define CLOSE_ANGLE 0
+#define EMPTY_NUM -1
+#define MAX_NUM 9
+#define ENCODER_UPDATE_INTRVAL_MS 100

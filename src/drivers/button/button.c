@@ -71,3 +71,9 @@ ButtonState handleButtonUpdate(Button *b, uint32_t nowMs) {
 
     return b->state;
 }
+
+void updateButton(Button *b, uint32_t nowMs) {
+    if (b->useInterrupt && !b->pending && b->state == BTN_STATE_IDLE) return;
+    b->pending = false;
+    b->state = handleButtonUpdate(b, nowMs); 
+}

@@ -37,4 +37,5 @@ void initServo(Servo *s) {
 void setServoAngle(Servo *s, uint16_t angle) {
     ledc_set_duty(SERVO_PWM_SPEED_MODE, s->channel, convertAngleToPWM(angle));
     ledc_update_duty(SERVO_PWM_SPEED_MODE, s->channel);
+    s->angle = angle;
 }

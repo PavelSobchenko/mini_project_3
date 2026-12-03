@@ -9,5 +9,6 @@ struct Logger {
 };
 
 void logInfo(const Logger *logger, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
+void logSuccess(const Logger *logger, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 void logWarning(const Logger *logger, const char *fmt, ...) __attribute__((format(printf, 2, 3)));
 void logError(const Logger *logger, const char *fmt, ...) __attribute__((format(printf, 2, 3)));

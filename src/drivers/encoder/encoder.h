@@ -15,6 +15,7 @@ struct Encoder {
     pcnt_channel_handle_t pcntBChannel;
 
     int8_t direction; // -1 ccw; 1 cw; 0 dont move
+    uint8_t position;
     int count;
     int lastCount;
     float rpm;
@@ -26,5 +27,6 @@ struct Encoder {
 };
 
 void initEncoder(Encoder *e);
+void resetEncoder(Encoder *e);
 void updateEncoder(Encoder *e);
 void encoderSetRevolutionCallback(Encoder *e, EncoderRevolutionCb cb, void *ctx);

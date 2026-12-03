@@ -1,4 +1,4 @@
-file(GLOB_RECURSE app_sources CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.c")
+file(GLOB_RECURSE app_sources "${CMAKE_CURRENT_SOURCE_DIR}/*.c")
 
 set(app_include_dirs "." "config" "app")
 file(GLOB sub_dirs LIST_DIRECTORIES true
